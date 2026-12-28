@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 830 466" width="830" height="466" role="img" aria-labelledby="t d">
+<title id="t">putback in a terminal</title>
+<desc id="d">An agent works on a folder. putback lists what it did: one file deleted, one emptied, one changed, one moved, one new. After "putback undo", all four files are back.</desc>
+<style>
+text { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; white-space: pre; fill: #d7dce2 }
+.p { fill: #6cc58b }
+.c { fill: #fff; font-weight: 700 }
+</style>
+<rect width="830" height="466" rx="10" fill="#1b1f24"/>
+<circle cx="24" cy="22" r="5.5" fill="#4a515a"/><circle cx="42" cy="22" r="5.5" fill="#4a515a"/><circle cx="60" cy="22" r="5.5" fill="#4a515a"/>
+<text x="24" y="62" class="p">$</text><text x="41" y="62" class="c">putback run -- python my_agent.py</text>
+<text x="24" y="82">putback  5 changes in my_folder/  (run b53483)</text>
+<text x="24" y="122">  deleted   plan.md                     48 lines</text>
+<text x="24" y="142">  emptied   todo.txt                    had 12 lines, now empty</text>
+<text x="24" y="162">  changed   budget.csv                  +3 -40 lines</text>
+<text x="24" y="182">  moved     notes.txt -&gt; old/notes.txt</text>
+<text x="24" y="202">  new       summary.md                  20 lines</text>
+<text x="24" y="242">Put it all back:   putback undo</text>
+<text x="24" y="262">Only one of them:  putback undo plan.md</text>
+<text x="24" y="282">See the edits:     putback diff</text>
+<text x="24" y="322" class="p">$</text><text x="41" y="322" class="c">putback undo</text>
+<text x="24" y="342">putback  put back plan.md, todo.txt, budget.csv, notes.txt and took away summary.md in my_folder/</text>
+<text x="24" y="382">Changed your mind?  putback redo</text>
+<text x="24" y="422" class="p">$</text><text x="41" y="422" class="c">ls</text>
+<text x="24" y="442">budget.csv  notes.txt  plan.md  todo.txt</text>
+</svg>

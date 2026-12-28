@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "putback"
+version = "0.1.0"
+description = "Let an AI agent work on your files, see in plain words what it changed, and put it all back with one line. Works with any agent, no Git needed."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Tokenless" }]
+keywords = ["ai", "agents", "undo", "rollback", "checkpoint", "snapshot", "claude", "codex", "copilot", "gemini", "opencode", "safety", "beginner"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Software Development :: Version Control",
+  "Topic :: System :: Archiving :: Backup",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/tokenlesss/putback"
+Issues = "https://github.com/tokenlesss/putback/issues"
+Changelog = "https://github.com/tokenlesss/putback/blob/main/CHANGELOG.md"
+
+[project.scripts]
+putback = "putback.__main__:main"
+
+[dependency-groups]
+dev = ["pytest", "pytest-xdist", "ruff"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/putback"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/plugin", "/tools", "/README.md", "/AGENTS.md", "/CHANGELOG.md", "/LICENSE"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 160
+
+[tool.ruff.lint]
+extend-ignore = ["BLE001", "S110"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B", "PLR"]

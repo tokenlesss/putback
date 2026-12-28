@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches-ignore: [main]  # main only moves to a commit that has passed on another branch, and keeps those results.
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_PYTHON_PREFERENCE: only-managed
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+        include:
+          - { os: macos-latest, python: "3.13" }
+          - { os: windows-latest, python: "3.13" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv run --locked --python ${{ matrix.python }} pytest -q -n auto tests
+      - name: With the Python of a Mac, for the plugin
+        if: matrix.os == 'macos-latest'
+        run: |
+          uv venv --python 3.9 "$RUNNER_TEMP/mac"
+          uv pip install --python "$RUNNER_TEMP/mac" pytest pytest-xdist
+          PYTHONPATH="$PWD/src" "$RUNNER_TEMP/mac/bin/python" -m pytest -q -n auto tests
+      - name: The same as an administrator, like an agent in a container
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+        run: sudo env "UV_PYTHON_INSTALL_DIR=$(uv python dir)" "$(which uv)" run --locked --python 3.13 pytest -q tests/test_putback.py
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv run --locked --python 3.13 ruff check .

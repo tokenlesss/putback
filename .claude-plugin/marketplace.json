@@ -1,0 +1,15 @@
+{
+  "name": "putback",
+  "description": "An undo button for Claude Code",
+  "owner": {
+    "name": "tokenlesss"
+  },
+  "plugins": [
+    {
+      "name": "putback",
+      "source": "./plugin",
+      "description": "An undo button. Every prompt gets its own undo point, which also covers what shell commands and helper agents changed.",
+      "category": "productivity"
+    }
+  ]
+}

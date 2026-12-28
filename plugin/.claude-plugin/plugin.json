@@ -1,0 +1,27 @@
+{
+  "name": "putback",
+  "version": "0.1.0",
+  "description": "An undo button. Every prompt gets its own undo point, which also covers what shell commands and helper agents changed.",
+  "author": {
+    "name": "tokenlesss",
+    "url": "https://github.com/tokenlesss"
+  },
+  "homepage": "https://github.com/tokenlesss/putback",
+  "repository": "https://github.com/tokenlesss/putback",
+  "license": "MIT",
+  "keywords": [
+    "undo",
+    "restore",
+    "files",
+    "safety",
+    "backup",
+    "beginner"
+  ],
+  "displayName": "putback",
+  "engines": {
+    "claude-code": ">=2.1.335"
+  },
+  "network": {
+    "hosts": []
+  }
+}

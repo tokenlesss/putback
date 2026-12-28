@@ -1,0 +1,20 @@
+{
+  "name": "putback",
+  "interface": {
+    "displayName": "putback"
+  },
+  "plugins": [
+    {
+      "name": "putback",
+      "source": {
+        "source": "local",
+        "path": "./plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
