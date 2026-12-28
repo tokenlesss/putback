@@ -34,6 +34,10 @@ It works with any agent, in any framework. There is no account to make, nothing 
 
 It needs Python 3.11 or newer. If pip says "externally managed", or that it finds no version of putback, use the first way.
 
+<video src="https://github.com/user-attachments/assets/602d23c4-38c8-49f9-8743-f2dc22d679d7" controls width="720">
+  <a href="https://github.com/user-attachments/assets/602d23c4-38c8-49f9-8743-f2dc22d679d7"><img src="https://raw.githubusercontent.com/tokenlesss/putback/main/docs/video.png" alt="Watch the video, 42 seconds: an agent tidies a folder too well, and putback puts everything back." width="720"></a>
+</video>
+
 ## An undo for every prompt, in your coding agent
 
 ### Claude Code: as a plugin
